@@ -5,8 +5,31 @@ import '../models/mpesa_transaction.dart';
 /// Add keywords to [_keywords] to teach the app about more merchants.
 class Categorizer {
   static const Map<String, List<String>> _keywords = {
-    'Groceries': ['quickmart', 'naivas', 'carrefour', 'chandarana', 'tuskys'],
-    'Food & Drink': ['java', 'kfc', 'pizza', 'restaurant', 'cafe', 'chicken'],
+    'Groceries': [
+      'quickmart',
+      'naivas',
+      'carrefour',
+      'chandarana',
+      'tuskys',
+      'cleanshelf',
+      'eastmatt',
+      'khetia',
+      'ukwala',
+      'supermarket',
+    ],
+    'Food & Drink': [
+      'java',
+      'kfc',
+      'pizza',
+      'restaurant',
+      'cafe',
+      'chicken',
+      'artcaffe',
+      'dormans',
+      'galitos',
+      'dominos',
+      'subway',
+    ],
     'Transport': [
       'uber',
       'bolt',
@@ -15,6 +38,12 @@ class Categorizer {
       'shell',
       'total',
       'rubis',
+      'kenol',
+      'kobil',
+      'oilibya',
+      'ola energy',
+      'galana',
+      'gulf energy',
     ],
     'Utilities': [
       'kplc',
