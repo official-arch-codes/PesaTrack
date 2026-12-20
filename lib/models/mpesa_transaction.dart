@@ -9,6 +9,7 @@ class MpesaTransaction {
     required this.date,
     required this.category,
     this.balance,
+    this.cost,
   });
 
   /// The unique M-Pesa transaction code, e.g. `SGH7K2L9QP`.
@@ -22,6 +23,9 @@ class MpesaTransaction {
   /// M-Pesa balance after the transaction, when the message includes it.
   final double? balance;
 
+  /// Transaction fee charged by M-Pesa, when the message includes it.
+  final double? cost;
+
   bool get isIncome => type == TxType.received;
 
   Map<String, dynamic> toJson() => {
@@ -32,6 +36,7 @@ class MpesaTransaction {
         'date': date.toIso8601String(),
         'category': category,
         'balance': balance,
+        'cost': cost,
       };
 
   factory MpesaTransaction.fromJson(Map<String, dynamic> json) {
@@ -43,6 +48,7 @@ class MpesaTransaction {
       date: DateTime.parse(json['date'] as String),
       category: json['category'] as String,
       balance: (json['balance'] as num?)?.toDouble(),
+      cost: (json['cost'] as num?)?.toDouble(),
     );
   }
 }

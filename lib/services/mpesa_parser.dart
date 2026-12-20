@@ -11,6 +11,10 @@ class MpesaParser {
       RegExp(r'Ksh\s?([\d,]+(?:\.\d+)?)', caseSensitive: false);
   static final RegExp _balance =
       RegExp(r'balance is\s+Ksh\s?([\d,]+(?:\.\d+)?)', caseSensitive: false);
+  static final RegExp _cost = RegExp(
+    r'transaction cost,?\s*Ksh\s?([\d,]+(?:\.\d+)?)',
+    caseSensitive: false,
+  );
   static final RegExp _date = RegExp(
     r'(\d{1,2})/(\d{1,2})/(\d{2,4}) at (\d{1,2}):(\d{2}) ?(AM|PM)',
     caseSensitive: false,
@@ -43,6 +47,7 @@ class MpesaParser {
 
     final counterparty = _counterparty(text, type);
     final balanceText = _balance.firstMatch(text)?.group(1);
+    final costText = _cost.firstMatch(text)?.group(1);
 
     return MpesaTransaction(
       code: code,
@@ -52,6 +57,7 @@ class MpesaParser {
       date: _parseDate(text),
       category: Categorizer.categorize(type, counterparty),
       balance: balanceText == null ? null : _toDouble(balanceText),
+      cost: costText == null ? null : _toDouble(costText),
     );
   }
 

@@ -26,6 +26,7 @@ void main() {
       expect(tx.counterparty, 'JOHN MWANGI');
       expect(tx.date, DateTime(2024, 7, 17, 14, 15));
       expect(tx.balance, 1234.56);
+      expect(tx.cost, 7.0);
     });
 
     test('parses money received', () {
@@ -35,6 +36,7 @@ void main() {
       expect(tx.counterparty, 'JANE WANJIKU');
       expect(tx.category, 'Income');
       expect(tx.date, DateTime(2024, 7, 18, 9, 5));
+      expect(tx.cost, isNull);
     });
 
     test('parses a till payment and categorises it', () {
@@ -42,6 +44,7 @@ void main() {
       expect(tx.type, TxType.buyGoods);
       expect(tx.counterparty, 'QUICKMART SUPERMARKET');
       expect(tx.category, 'Groceries');
+      expect(tx.cost, 0.0);
     });
 
     test('parses a paybill payment', () {
@@ -50,6 +53,7 @@ void main() {
       expect(tx.amount, 1200.0);
       expect(tx.counterparty, 'KPLC PREPAID');
       expect(tx.category, 'Utilities');
+      expect(tx.cost, 0.0);
     });
 
     test('parses an agent withdrawal', () {
@@ -59,6 +63,7 @@ void main() {
       expect(tx.counterparty, '123456 - MAMA MBOGA AGENT');
       expect(tx.category, 'Cash');
       expect(tx.date, DateTime(2024, 7, 21, 10, 20));
+      expect(tx.cost, 29.0);
     });
 
     test('parses an airtime purchase', () {
@@ -66,6 +71,15 @@ void main() {
       expect(tx.type, TxType.airtime);
       expect(tx.amount, 50.0);
       expect(tx.category, 'Airtime');
+      expect(tx.cost, isNull);
+    });
+
+    test('keeps cost through JSON and accepts old data without it', () {
+      final tx = MpesaParser.parse(sent)!;
+      expect(MpesaTransaction.fromJson(tx.toJson()).cost, 7.0);
+
+      final json = tx.toJson()..remove('cost');
+      expect(MpesaTransaction.fromJson(json).cost, isNull);
     });
 
     test('returns null for text that is not an M-Pesa message', () {

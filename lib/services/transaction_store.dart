@@ -72,7 +72,7 @@ class TransactionStore extends ChangeNotifier {
 
   double get spentThisMonth => _items
       .where((t) => !t.isIncome && _isThisMonth(t))
-      .fold(0.0, (sum, t) => sum + t.amount);
+      .fold(0.0, (sum, t) => sum + t.amount + (t.cost ?? 0));
 
   double get receivedThisMonth => _items
       .where((t) => t.isIncome && _isThisMonth(t))
