@@ -1,4 +1,4 @@
-enum TxType { sent, received, paybill, buyGoods, withdraw, airtime }
+enum TxType { sent, received, paybill, buyGoods, withdraw, airtime, give }
 
 class MpesaTransaction {
   const MpesaTransaction({

@@ -62,6 +62,7 @@ class Categorizer {
     if (type == TxType.received) return 'Income';
     if (type == TxType.airtime) return 'Airtime';
     if (type == TxType.withdraw) return 'Cash';
+    if (type == TxType.give) return 'Income';
 
     final name = counterparty.toLowerCase();
     for (final entry in _keywords.entries) {

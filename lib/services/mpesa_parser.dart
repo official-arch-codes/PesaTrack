@@ -73,6 +73,7 @@ class MpesaParser {
     if (lower.contains('of airtime')) return TxType.airtime;
     if (lower.contains('withdraw')) return TxType.withdraw;
     if (lower.contains('paid to')) return TxType.buyGoods;
+    if (lower.contains('gave')) return TxType.give;
     if (_paybill.hasMatch(text)) return TxType.paybill;
     if (lower.contains('sent to')) return TxType.sent;
     return null;
@@ -93,6 +94,8 @@ class MpesaParser {
         match = _withdrawFrom.firstMatch(text);
       case TxType.airtime:
         return 'Airtime';
+      case TxType.give:
+        match = RegExp(r'gave Ksh[\d,.]+\s+to\s+(.+?)\s+on', caseSensitive: false).firstMatch(text);
     }
     final name = match?.group(1)?.replaceAll(_trailingPhone, '').trim();
     return (name == null || name.isEmpty) ? 'Unknown' : name;

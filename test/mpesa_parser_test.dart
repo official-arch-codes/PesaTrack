@@ -15,6 +15,8 @@ const withdraw =
     'SGJ9G0H1J2 Confirmed. on 21/7/24 at 10:20 AM Withdraw Ksh2,000.00 from 123456 - MAMA MBOGA AGENT New M-PESA balance is Ksh500.00. Transaction cost, Ksh29.00.';
 const airtime =
     'SGK2L3M4N5 Confirmed. You bought Ksh50.00 of airtime on 22/7/24 at 7:45 AM. New M-PESA balance is Ksh450.00.';
+const give =
+    'SGH3D4E5F6 Confirmed. You gave Ksh1,000.00 to JANE AGENT 0712345678 on 23/7/24 at 4:30 PM. New M-PESA balance is Ksh1,450.00.';
 
 void main() {
   group('MpesaParser', () {
@@ -66,6 +68,15 @@ void main() {
       expect(tx.type, TxType.airtime);
       expect(tx.amount, 50.0);
       expect(tx.category, 'Airtime');
+    });
+
+    test('parses a cash give deposit', () {
+      final tx = MpesaParser.parse(give)!;
+      expect(tx.type, TxType.give);
+      expect(tx.amount, 1000.0);
+      expect(tx.counterparty, 'JANE AGENT');
+      expect(tx.category, 'Income');
+      expect(tx.date, DateTime(2024, 7, 23, 16, 30));
     });
 
     test('returns null for text that is not an M-Pesa message', () {

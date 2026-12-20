@@ -221,6 +221,8 @@ class _TransactionTile extends StatelessWidget {
         return Icons.atm;
       case TxType.airtime:
         return Icons.phone_android;
+      case TxType.give:
+        return Icons.add;
     }
   }
 
